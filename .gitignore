@@ -1,0 +1,24 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config
+local.properties
+
+# NOTE: app/src/main/jniLibs/ is intentionally NOT ignored.
+# The native engine binaries (libsyncthingnative.so) are built from
+# upstream Syncthing sources by .github/workflows/engine-rebuild.yml
+# and committed to the repo so a plain clone builds out of the box.
