@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">SyncServe</string>
+
+    <!-- Navigation tabs -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_devices">Devices</string>
+    <string name="tab_git">Git</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Engine state -->
+    <string name="state_active">Running</string>
+    <string name="state_starting">Starting...</string>
+    <string name="state_error">Error</string>
+    <string name="state_disabled">Stopped</string>
+    <string name="engine_crash_loop">The engine kept crashing (last exit code %1$d) and was stopped after %2$d attempts within ten minutes.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_device_id">Device ID</string>
+    <string name="dashboard_engine">Engine</string>
+    <string name="dashboard_version">Version</string>
+    <string name="dashboard_uptime">Uptime</string>
+    <string name="dashboard_downloaded">Downloaded</string>
+    <string name="dashboard_uploaded">Uploaded</string>
+
+    <!-- Actions -->
+    <string name="action_start">Start</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_copy">Copy</string>
+
+    <!-- Folders -->
+    <string name="folders_empty">No sync folders configured yet.</string>
+    <string name="folder_type_sendonly">Send only</string>
+    <string name="folder_type_receiveonly">Receive only</string>
+    <string name="folder_type_sendreceive">Send and receive</string>
+    <string name="folder_paused">Paused</string>
+
+    <!-- Devices -->
+    <string name="devices_empty">No remote devices paired yet.</string>
+    <string name="device_connected">Connected</string>
+    <string name="device_disconnected">Disconnected</string>
+
+    <!-- Notification channels -->
+    <string name="notification_channel_persistent">Sync engine</string>
+    <string name="notification_channel_persistent_desc">Persistent status of the embedded sync engine.</string>
+    <string name="notification_channel_events">Events</string>
+    <string name="notification_channel_events_desc">Folder and device activity.</string>
+    <string name="notification_channel_git">Git server</string>
+    <string name="notification_channel_git_desc">Persistent status of the embedded Git server.</string>
+
+    <!-- Git hosting: server -->
+    <string name="git_server_start_failed">Could not start the Git server: %1$s</string>
+    <string name="git_notification_title">Git server running</string>
+    <string name="git_notification_text">Serving repositories on port %1$d</string>
+    <string name="git_notification_stop">Stop</string>
+
+    <!-- Git hosting: screen -->
+    <string name="git_section_sharing">Sharing</string>
+    <string name="git_section_repositories">Repositories</string>
+    <string name="git_section_activity">Activity</string>
+    <string name="git_state_running">Running on port %1$d</string>
+    <string name="git_state_starting">Starting...</string>
+    <string name="git_state_stopped">Stopped</string>
+    <string name="git_state_error">Error</string>
+    <string name="git_start_sharing">Start sharing</string>
+    <string name="git_stop_sharing">Stop sharing</string>
+    <string name="git_sharing_hint">Sharing is fully manual: it never starts on its own, only clients that know the pairing token can connect, and stopping it drops every connection immediately.</string>
+    <string name="git_pairing_url_hint">Enter this URL on a laptop (or scan the QR code) and clone a repository from it.</string>
+    <string name="git_show_qr">Show QR code</string>
+    <string name="git_token_regenerate">Regenerate token</string>
+    <string name="git_token_regenerate_confirm">Regenerating the pairing token revokes every clone URL already shared. Continue?</string>
+    <string name="git_no_lan">The phone is not on Wi-Fi or Ethernet yet; there is no address to share.</string>
+
+    <!-- Git hosting: repositories -->
+    <string name="git_repos_empty">No repositories yet. Create one here, then clone it from your laptop.</string>
+    <string name="git_new_repo">New repository</string>
+    <string name="git_import_repo">Import repository</string>
+    <string name="git_repo_name">Name</string>
+    <string name="git_repo_name_invalid">Use letters, digits, dot, underscore or dash; the name must start with a letter or digit.</string>
+    <string name="git_repo_name_taken">A repository with this name already exists.</string>
+    <string name="git_repo_description">Description (optional)</string>
+    <string name="git_import_url">Source URL</string>
+    <string name="git_import_url_hint">For example https://example.com/repo.git</string>
+    <string name="git_import_url_invalid">The URL must start with http:// or https://.</string>
+    <string name="git_importing">Importing %1$s ...</string>
+    <string name="git_create">Create</string>
+    <string name="git_cancel">Cancel</string>
+    <string name="git_import">Import</string>
+    <string name="git_delete">Delete</string>
+    <string name="git_delete_confirm_title">Delete repository?</string>
+    <string name="git_delete_confirm_text">Everything in %1$s will be permanently deleted. This cannot be undone.</string>
+    <string name="git_empty_repo">Empty repository. Clone it and push your first commit.</string>
+    <string name="git_last_commit">Latest commit</string>
+
+    <!-- Git hosting: activity monitor -->
+    <string name="git_active_title">In-flight operations</string>
+    <string name="git_no_active">No Git operations running right now.</string>
+    <string name="git_events_title">Event log</string>
+    <string name="git_events_empty">Nothing has happened yet.</string>
+    <string name="git_event_server_started">Server started on port %1$d</string>
+    <string name="git_event_server_stopped">Server stopped</string>
+    <string name="git_event_fetch">Fetched %1$s to %2$s (%3$s sent)</string>
+    <string name="git_event_push">Push to %1$s from %2$s: %3$d updated, %4$d deleted</string>
+    <string name="git_event_auth_failed">Rejected an unauthorized client at %1$s</string>
+    <string name="git_event_transfer_failed">%1$s on %2$s failed: %3$s</string>
+    <string name="git_event_error">Server error: %1$s</string>
+    <string name="git_request_fetch">fetch</string>
+    <string name="git_request_push">push</string>
+
+    <!-- Settings -->
+    <string name="settings_section_run">Run conditions</string>
+    <string name="settings_start_on_boot">Start with Android</string>
+    <string name="settings_start_on_boot_desc">Start the sync engine after the device boots.</string>
+    <string name="settings_charging_only">Run only while charging</string>
+    <string name="settings_charging_only_desc">Pause the engine on battery power.</string>
+    <string name="settings_unmetered_only">Run only on unmetered networks</string>
+    <string name="settings_unmetered_only_desc">Pause the engine on mobile data or metered Wi-Fi.</string>
+    <string name="settings_section_storage">Storage access</string>
+    <string name="settings_storage_desc">The engine needs access to all files to synchronize the folders you choose.</string>
+    <string name="settings_storage_ok">All files access granted</string>
+    <string name="settings_storage_missing">All files access not granted</string>
+    <string name="settings_storage_grant">Open system settings</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_tagline">Private file sync and Git hosting, straight from your phone.</string>
+    <string name="settings_version">Version %1$s</string>
+</resources>

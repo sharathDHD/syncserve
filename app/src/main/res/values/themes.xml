@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plain framework theme: the app is 100% Jetpack Compose, so this
+         only needs to give the window a sane background before the first
+         frame and keep the status bar unobtrusive. -->
+    <style name="Theme.SyncServe" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
