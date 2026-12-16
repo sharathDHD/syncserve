@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Engine networking: REST API on 127.0.0.1:8384 + device connections. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Foreground service type: specialUse.
+         Android 15 (targetSdk 35) throttles dataSync services to ~6h/day and
+         forbids starting them from BOOT_COMPLETED; specialUse keeps the
+         always-on sync engine alive, mirroring Syncthing-Fork's choice. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Restart the engine after boot when the user opted in. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Local discovery: the engine sends IPv4 broadcast/multicast beacons,
+         which Android drops unless the app holds a WifiManager.MulticastLock
+         while the engine runs (see SyncthingService.acquireMulticastLock). -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- Sync folders anywhere in shared storage ("All files access",
+         Android 11+). Requested at runtime from Settings. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- Legacy shared-storage access for Android 8-10 devices, where
+         MANAGE_EXTERNAL_STORAGE does not exist. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <application
+        android:name=".SyncServeApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SyncServe">
+
+        <!--
+          allowBackup=false: the engine home holds the device's Syncthing
+          identity (cert.pem/key.pem) and folder index; Android cloud backup
+          must never exfiltrate those keys to another device or restore a
+          stale identity over a fresh one.
+
+          requestLegacyExternalStorage: only effective on Android 10 (API
+          29), where MANAGE_EXTERNAL_STORAGE does not exist yet but scoped
+          storage would already block the engine from writing to shared
+          storage. Ignored on Android 11+.
+        -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Owns the engine lifecycle; keeps syncing when the activity is gone. -->
+        <service
+            android:name=".service.SyncthingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <!-- Declared use case for the specialUse FGS type (required on
+                 Android 14+ / Play policy). -->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="syncserve_file_sync_engine: runs the embedded Syncthing engine process to continuously synchronize the user's chosen folders while the app is not in the foreground" />
+        </service>
+
+        <!--
+          Embedded Git hosting (smart HTTP). Started only by explicit user
+          action - never on boot, never paired automatically - and stopped
+          the same way; see GitServerService.
+        -->
+        <service
+            android:name=".git.GitServerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="syncserve_git_server: serves the user's Git repositories over the smart HTTP protocol on the local network while the user explicitly enabled sharing" />
+        </service>
+
+        <!-- Restarts the engine after boot when the user opted in. -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
